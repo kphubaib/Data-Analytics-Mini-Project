@@ -2,331 +2,184 @@
 
 ## Project Overview
 
-This project focuses on cleaning, transforming, modeling, and visualizing a chocolate sales dataset using Excel, Power Query, and Power BI. The objective was to convert raw sales data into an interactive dashboard that provides actionable business insights related to sales performance, products, marketing effectiveness, countries, channels, and salesperson performance.
+This project focuses on analyzing chocolate sales transactions from 2022–2023 using Microsoft Excel, Power Query, and Power BI.
 
----
-## Dataset Source
+The objective was to transform raw sales data into an interactive business intelligence solution capable of providing insights into sales performance, product performance, marketing effectiveness, sales channels, geographic markets, and salesperson contributions.
 
-The dataset used in this project was obtained from Kaggle:
+The project follows a complete analytics workflow, including:
 
-- **Chocolate Sales in 2022–2023**
-  - Author: Arjun Mehta
-  - Source: [Chocolate Sales in 2022–2023](https://www.kaggle.com/datasets/arjunmehta1992/chocolate-sales-in-20222023)
-
-The dataset contains chocolate sales transactions across multiple countries, products, sales channels, and salespersons, and was used for data cleaning, transformation, modeling, and dashboard development in Power BI.
-
----
-
-## Disclaimer
-
-This project was created for educational and portfolio purposes. The dataset was sourced from Kaggle and all analysis, data cleaning, data modeling, DAX calculations, and dashboard design were performed independently as part of this project.
-# Data Cleaning Process
-
-The dataset was initially analyzed and cleaned to improve data quality and ensure accurate reporting.
-
-### 1. Data Type Validation
-- Assigned appropriate data types (Text, Date, and Numeric) to all columns.
-- Verified that each field matched the correct data format before analysis.
-
-### 2. Amount Column Standardization
-- Standardized the **Amount** column by converting mixed currency and numeric formats into a consistent numeric format.
-- Ensured accurate calculations and aggregations in Power BI.
-
-### 3. Handling Missing Order Dates
-- Identified **1,203 missing values** in the **Order_Date** column.
-- Used the **MIN()** and **MAX()** functions to determine the available date range.
-- Generated a sequential date series within the identified range and populated the missing Order_Date records.
-
-### 4. Handling Missing Numeric Values
-Missing values in numeric columns were replaced using the **Median** method to minimize the impact of outliers.
-
-| Column | Median Value |
-|----------|----------|
-| Discount_Pct | 12.6 |
-| Price_per_Box | 3.28 |
-| Marketing_Spend | 78.85 |
-| Boxes_Shipped | 114 |
-
-### 5. Text Standardization
-Used Excel functions to clean and standardize text fields:
-
-- TRIM()
-- PROPER()
-- CLEAN()
-
-This removed extra spaces, corrected capitalization, and eliminated unwanted characters.
-
-### 6. Data Quality Validation
-Performed final validation using Power Query features:
-
-- Column Quality
-- Column Distribution
-- Column Profile
-
-Additionally, COUNTBLANK() was used to verify that all missing values were successfully addressed.
+- Data Cleaning
+- Data Transformation
+- Data Modeling
+- DAX Development
+- Dashboard Development
+- Business Insights Generation
 
 ---
 
-# Power BI Data Preparation
+# Project Objectives
 
-After cleaning, the dataset was imported into Power BI for modeling and visualization.
+The primary goals of this project were to:
 
-### Data Validation
-- Confirmed correct data types.
-- Verified that no null values remained in the dataset.
-- Validated data consistency before model creation.
-
----
-
-# Calculated Columns
-
-To improve analysis and segmentation, the following calculated columns were created.
-
-### Order Size
-
-Categorized orders based on the number of boxes shipped.
-
-```DAX
-Order Size =
-SWITCH(
-    TRUE(),
-    'Chocolate_Sales_in_2022–2023'[Boxes_Shipped] < 50,"Small",
-    'Chocolate_Sales_in_2022–2023'[Boxes_Shipped] < 150,"Medium",
-    "Large"
-)
-```
-
-### Price Category
-
-Grouped products by price range.
-
-```DAX
-Price Category =
-SWITCH(
-    TRUE(),
-    'Chocolate_Sales_in_2022–2023'[Price_per_Box] < 5,"Normal",
-    'Chocolate_Sales_in_2022–2023'[Price_per_Box] < 10,"Standard",
-    "Premium"
-)
-```
-
-### Discount Category
-
-Segmented discount percentages into business-friendly categories.
-
-```DAX
-Discount Category =
-SWITCH(
-    TRUE(),
-    'Chocolate_Sales_in_2022–2023'[Discount_Pct] <= 5,"Low",
-    'Chocolate_Sales_in_2022–2023'[Discount_Pct] <= 15,"Medium",
-    "High"
-)
-```
-
-### Marketing Category
-
-Classified marketing spend levels.
-
-```DAX
-Marketing Category =
-SWITCH(
-    TRUE(),
-    'Chocolate_Sales_in_2022–2023'[Marketing_Spend] < 50,"Low",
-    'Chocolate_Sales_in_2022–2023'[Marketing_Spend] < 100,"Medium",
-    "High"
-)
-```
+- Clean and prepare raw sales data for analysis.
+- Build a scalable data model using Power BI.
+- Create meaningful business KPIs.
+- Analyze sales trends across products, countries, and channels.
+- Evaluate marketing effectiveness and ROI.
+- Measure salesperson performance.
+- Develop interactive dashboards to support decision-making.
 
 ---
 
-# Measures Created
-
-The following DAX measures were developed to support reporting and analysis.
-
-### Total Sales
-
-```DAX
-Total Sales =
-SUM('Chocolate_Sales_in_2022–2023'[Amount])
-```
-
-### Total Orders
-
-```DAX
-Total Orders =
-DISTINCTCOUNT('Chocolate_Sales_in_2022–2023'[Order_ID])
-```
-
-### Total Marketing Spend
-
-```DAX
-Total Marketing =
-SUM('Chocolate_Sales_in_2022–2023'[Marketing_Spend])
-```
-
-### Total Boxes Shipped
-
-```DAX
-Total Boxes Shipped =
-SUM('Chocolate_Sales_in_2022–2023'[Boxes_Shipped])
-```
-
-### Revenue Per Box
-
-```DAX
-Revenue Per Box =
-DIVIDE(
-    [Total Sales],
-    [Total Boxes Shipped]
-)
-```
-
-### Net Marketing Profit
-
-```DAX
-Net Marketing Profit =
-[Total Sales] - [Total Marketing]
-```
-
-### Marketing ROI
-
-```DAX
-Marketing ROI =
-DIVIDE(
-    [Total Sales] - [Total Marketing],
-    [Total Marketing]
-)
-```
-
-### Average Discount
-
-```DAX
-Avg Discount =
-AVERAGE('Chocolate_Sales_in_2022–2023'[Discount_Pct]) / 100
-```
-
----
-
-# Data Modeling
-
-### Date Table
-
-Created a dedicated Date Table to support:
-
-- Monthly trend analysis
-- Quarterly analysis
-- Year-over-Year comparison
-- Time intelligence calculations
-
-### Star Schema
-
-Since the dataset originally contained a single table, additional dimension tables were created to implement a proper star schema.
-
-Dimension Tables:
-
-- Product
-- Country
-- Channel
-- Salesperson
-- Date Table
-
-Relationships were established using **One-to-Many (1:*)** relationships between dimension tables and the fact table.
-
----
-
-# Dashboard Development
-
-Three interactive dashboard pages were developed.
-
-## 1. Executive Dashboard
-
-Provides an overall business performance summary.
-
-Visuals Included:
-- KPI Cards
-- Monthly Sales Trend
-- Top Products
-- Top Salespersons
-- Sales by Country
-- Channel Contribution
-- Marketing Spend by Channel
-- Marketing Spend vs Sales
-- Geographic Sales Distribution
-- Business Summary Table
-
----
-
-## 2. Product Analysis
-
-Focused on product-level performance.
-
-Visuals Included:
-- Revenue by Product
-- Boxes Shipped by Product
-- Product Marketing Analysis
-- Discount Impact on Product Sales
-- Product Performance Summary Table
-
----
-
-## 3. Salesperson Performance
-
-Focused on revenue contribution and performance comparison among salespersons.
-
-Visuals Included:
-- Sales by Salesperson
-- Revenue Contribution Analysis
-- Salesperson Performance Matrix
-- Country-wise Salesperson Analysis
-
----
-
-# Interactive Features
-
-The dashboard includes the following Power BI features:
-
-✅ Filters
-
-✅ Slicers
-
-✅ Drill Down
-
-✅ Drill Through
-
-✅ Page Navigation Buttons
-
-✅ Bookmarks
-
-✅ Cross Filtering
-
-✅ Interactive Visualizations
-
----
-
-# Business Insights Generated
-
-The dashboard enables users to:
-
-- Track overall sales performance.
-- Identify top-performing products.
-- Evaluate salesperson performance.
-- Compare sales across countries and channels.
-- Analyze marketing effectiveness.
-- Monitor product demand and shipment trends.
-- Explore sales data using interactive filtering and drill-down capabilities.
-
----
-
-# Tools Used
+# Tools and Technologies Used
 
 - Microsoft Excel
 - Power Query
 - Power BI Desktop
 - DAX (Data Analysis Expressions)
+- GitHub
 
 ---
 
-# Outcome
+# Dashboard Pages
 
-The final solution transformed a raw sales dataset into a fully interactive business intelligence dashboard, enabling data-driven decision-making through effective data cleaning, modeling, visualization, and performance analysis.
+## Executive Dashboard
+
+Provides a high-level overview of business performance through KPIs, sales trends, channel analysis, country performance, and marketing metrics.
+
+### Features
+
+- KPI Cards
+- Monthly Sales Trend
+- Country Analysis
+- Channel Contribution
+- Marketing Performance
+- Geographic Sales Distribution
+- Top Products
+- Top Salespersons
+
+---
+
+## Product Analysis
+
+Focused on product-level performance and profitability.
+
+### Features
+
+- Revenue by Product
+- Product Shipment Analysis
+- Discount Analysis
+- Product Category Analysis
+- Product Marketing Analysis
+
+---
+
+## Salesperson Performance
+
+Focused on sales contribution and individual performance evaluation.
+
+### Features
+
+- Revenue by Salesperson
+- Performance Ranking
+- Country-wise Sales Analysis
+- Channel Contribution Analysis
+- Performance Summary Matrix
+
+---
+
+# Power BI Features Implemented
+
+- Interactive Filters
+- Slicers
+- Drill Down
+- Drill Through
+- Bookmarks
+- Navigation Buttons
+- Cross Filtering
+- Star Schema Data Model
+
+---
+
+# Data Model
+
+A Star Schema model was implemented to improve report performance and simplify analysis.
+
+## Fact Table
+
+- Chocolate_Sales_in_2022–2023
+
+## Dimension Tables
+
+- Date Table
+- Product
+- Country
+- Channel
+- Salesperson
+
+Relationships were implemented using One-to-Many (1:*) relationships.
+
+---
+
+# Business Outcomes
+
+This project enables users to:
+
+- Monitor overall sales performance.
+- Identify top-performing products.
+- Analyze country-wise and channel-wise sales.
+- Evaluate marketing effectiveness.
+- Track salesperson performance.
+- Explore data interactively using filters and drill-down analysis.
+
+---
+
+# Project Structure
+
+```text
+Data-Analytics-Mini-Project
+│
+├── Dataset
+├── Documentation
+├── Images
+├── PowerBI
+└── README.md
+```
+
+---
+
+# Repository Contents
+
+| Folder | Description |
+|----------|----------|
+| Dataset | Dataset information and source details |
+| Documentation | Data cleaning, data model, DAX measures, and findings |
+| Images | Dashboard screenshots and model images |
+| PowerBI | Power BI report file (.pbix) |
+
+---
+
+# Dashboard Preview
+
+Refer to the **Images** folder for dashboard screenshots and data model diagrams.
+
+---
+
+# Dataset Source
+
+Dataset: Chocolate Sales in 2022–2023
+
+Author: Arjun Mehta
+
+Source:
+https://www.kaggle.com/datasets/arjunmehta1992/chocolate-sales-in-20222023
+
+---
+
+# Author
+
+**Hubaib KP**
+
+Data Analytics | Power BI | Excel | SQL
+
+This project was created as part of my data analytics portfolio to demonstrate skills in data cleaning, modeling, visualization, and business intelligence reporting.

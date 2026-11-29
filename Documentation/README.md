@@ -1,18 +1,99 @@
-# Documentation
+# Project Documentation
 
-This folder contains detailed documentation for the Chocolate Sales Analysis project.
+This folder contains the supporting documentation for the Chocolate Sales Analysis Dashboard project.
 
-## Files Included
+The documentation covers the complete project lifecycle, including data cleaning, data modeling, DAX development, and business insights generated from the dashboard.
+
+---
+
+## Documentation Structure
 
 ### Data_Cleaning.md
-Documents the data quality issues identified in the original dataset and the steps taken to clean and prepare the data for analysis.
+
+Contains the data preparation and cleansing activities performed before analysis.
+
+Topics covered:
+
+- Data type validation
+- Missing value treatment
+- Amount column standardization
+- Text standardization
+- Median imputation
+- Data quality validation
+
+---
 
 ### DAX_Measures.md
-Contains the calculated columns and DAX measures created to support reporting, KPIs, and business analysis in Power BI.
+
+Contains all calculated columns, measures, and supporting DAX logic used in the project.
+
+Topics covered:
+
+- Calculated columns
+- KPI measures
+- Marketing metrics
+- Revenue calculations
+- Category-based analysis
+
+---
+
+### Data_Model.md
+
+Explains the Power BI data model and relationships.
+
+Topics covered:
+
+- Fact table design
+- Dimension tables
+- Date table
+- Star schema architecture
+- One-to-many relationships
+
+---
 
 ### Findings.md
-Summarizes the key business insights and observations identified through the dashboard analysis.
 
-## Purpose
+Contains the key business insights and observations identified through dashboard analysis.
 
-The objective of this documentation is to provide transparency into the data preparation, modeling, calculations, and analytical findings used throughout the project.
+Topics covered:
+
+- Sales performance
+- Product analysis
+- Country analysis
+- Channel analysis
+- Marketing effectiveness
+- Salesperson performance
+
+---
+
+## Project Workflow
+
+The project was completed using the following process:
+
+1. Data Collection
+2. Data Cleaning and Validation
+3. Data Modeling
+4. DAX Development
+5. Dashboard Design
+6. Business Analysis
+7. Insight Generation
+
+---
+
+## Tools Used
+
+- Microsoft Excel
+- Power Query
+- Power BI Desktop
+- DAX (Data Analysis Expressions)
+- GitHub
+
+---
+
+## Related Resources
+
+For dashboard screenshots, refer to the **Images** folder.
+
+For the Power BI report file, refer to the **PowerBI** folder.
+
+For dataset information and source details, refer to the **Dataset** folder.

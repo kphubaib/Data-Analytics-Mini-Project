@@ -4,72 +4,186 @@
 
 ### Order Size
 
-Used to classify orders based on shipment quantity.
+Purpose:
+Categorize orders based on shipment quantity to simplify analysis.
 
-Categories:
-- Small
-- Medium
-- Large
+```DAX
+Order Size =
+SWITCH(
+    TRUE(),
+    'Chocolate_Sales_in_2022–2023'[Boxes_Shipped] < 50,"Small",
+    'Chocolate_Sales_in_2022–2023'[Boxes_Shipped] < 150,"Medium",
+    "Large"
+)
+```
 
-### Price Category
-
-Used to categorize products according to price.
-
-Categories:
-- Normal
-- Standard
-- Premium
-
-### Discount Category
-
-Used to group discount percentages.
-
-Categories:
-- Low
-- Medium
-- High
-
-### Marketing Category
-
-Used to classify marketing spend.
-
-Categories:
-- Low
-- Medium
-- High
+Used In:
+- Product Analysis
+- Order Distribution Analysis
 
 ---
 
-## Measures
+### Price Category
+
+Purpose:
+Group products into price segments.
+
+```DAX
+Price Category =
+SWITCH(
+    TRUE(),
+    'Chocolate_Sales_in_2022–2023'[Price_per_Box] < 5,"Normal",
+    'Chocolate_Sales_in_2022–2023'[Price_per_Box] < 10,"Standard",
+    "Premium"
+)
+```
+
+---
+
+### Discount Category
+
+Purpose:
+Analyze products based on discount ranges.
+
+```DAX
+Discount Category =
+SWITCH(
+    TRUE(),
+    'Chocolate_Sales_in_2022–2023'[Discount_Pct] <= 5,"Low",
+    'Chocolate_Sales_in_2022–2023'[Discount_Pct] <= 15,"Medium",
+    "High"
+)
+```
+
+---
+
+### Marketing Category
+
+Purpose:
+Group marketing spend into categories.
+
+```DAX
+Marketing Category =
+SWITCH(
+    TRUE(),
+    'Chocolate_Sales_in_2022–2023'[Marketing_Spend] < 50,"Low",
+    'Chocolate_Sales_in_2022–2023'[Marketing_Spend] < 100,"Medium",
+    "High"
+)
+```
+
+---
+
+# Measures
 
 ### Total Sales
 
-Returns total revenue generated.
+Purpose:
+Calculate total revenue generated.
+
+```DAX
+Total Sales =
+SUM('Chocolate_Sales_in_2022–2023'[Amount])
+```
+
+---
 
 ### Total Orders
 
-Returns the distinct count of Order IDs.
+Purpose:
+Count unique orders.
 
-### Total Marketing Spend
+```DAX
+Total Orders =
+DISTINCTCOUNT('Chocolate_Sales_in_2022–2023'[Order_ID])
+```
 
-Returns the total amount spent on marketing.
+---
+
+### Total Marketing
+
+Purpose:
+Calculate total marketing expenditure.
+
+```DAX
+Total Marketing =
+SUM('Chocolate_Sales_in_2022–2023'[Marketing_Spend])
+```
+
+---
 
 ### Total Boxes Shipped
 
-Returns the total number of boxes shipped.
+Purpose:
+Calculate total quantity shipped.
+
+```DAX
+Total Boxes Shipped =
+SUM('Chocolate_Sales_in_2022–2023'[Boxes_Shipped])
+```
+
+---
 
 ### Revenue Per Box
 
-Calculates average revenue generated per box shipped.
+Purpose:
+Measure average revenue generated per box shipped.
+
+```DAX
+Revenue Per Box =
+DIVIDE(
+    [Total Sales],
+    [Total Boxes Shipped]
+)
+```
+
+---
 
 ### Net Marketing Profit
 
-Calculates revenue after deducting marketing spend.
+Purpose:
+Measure profit after marketing expenses.
+
+```DAX
+Net Marketing Profit =
+[Total Sales] - [Total Marketing]
+```
+
+---
 
 ### Marketing ROI
 
-Measures return generated from marketing expenditure.
+Purpose:
+Evaluate effectiveness of marketing spend.
+
+```DAX
+Marketing ROI =
+DIVIDE(
+    [Total Sales] - [Total Marketing],
+    [Total Marketing]
+)
+```
+
+---
 
 ### Average Discount
 
-Returns the average discount percentage across all transactions.
+Purpose:
+Measure average discount percentage.
+
+```DAX
+Avg Discount =
+AVERAGE('Chocolate_Sales_in_2022–2023'[Discount_Pct]) / 100
+```
+
+---
+
+### Average Price
+
+Purpose:
+Calculate average selling price per box.
+
+```DAX
+Avg Price =
+AVERAGE('Chocolate_Sales_in_2022–2023'[Price_per_Box])
+```
